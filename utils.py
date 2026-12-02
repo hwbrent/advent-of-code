@@ -14,7 +14,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-
 # The "home page" as it were
 # Seems to show the problems for the most recent year by default
 AOC_BASE_URL = "https://adventofcode.com/"
@@ -53,16 +52,27 @@ import utils
 Input = Any
 
 
+DEBUG = False
+
+
+def dprint(*args, **kwargs):
+    \"\"\"Debug print\"\"\"
+    if DEBUG:
+        print(*args, **kwargs)
+
+
 def parse_raw_input(input: str) -> Input:
     return input
 
 
 def part1(input: Input) -> int:
+    global DEBUG
     answer = 0
     return answer
 
 
 def part2(input: Input) -> int:
+    global DEBUG
     answer = 0
     return answer
 
@@ -383,8 +393,7 @@ def authenticate_via_reddit(driver: webdriver.Chrome, problem_url: str) -> None:
     # query select it once and be done - we have to access each shadow root
     # until we find the one containing the button, and THEN we can query
     # select the button
-    submit_button = driver.execute_script(
-        """
+    submit_button = driver.execute_script("""
         return document
             .querySelector('[overlay-id="auth-flow"]')
             .shadowRoot
@@ -393,8 +402,7 @@ def authenticate_via_reddit(driver: webdriver.Chrome, problem_url: str) -> None:
             .querySelector('shreddit-slotter')
             .shadowRoot
             .querySelector('button');
-        """
-    )
+        """)
     submit_button.click()
 
     # Wait until we are redirected to the page where it asks if we want to
