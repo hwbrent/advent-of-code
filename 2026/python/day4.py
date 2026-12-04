@@ -12,10 +12,11 @@ sys.path.append(root)
 import utils
 
 # Problem URL: https://adventofcode.com/2026/day/4
-# Input URL:   https://adventofcode.com/2026/day/4/input
+# Barcodes URL:   https://adventofcode.com/2026/day/4/input
 
 
-Input = Any
+Barcode = str  # any number of chars from the set 'roygbv?'
+Barcodes = list[Barcode]
 
 
 DEBUG = False
@@ -27,11 +28,11 @@ def dprint(*args, **kwargs):
         print(*args, **kwargs)
 
 
-def parse_raw_input(input: str) -> Input:
-    return input
+def parse_raw_input(input: str) -> Barcodes:
+    return [barcode for barcode in input.strip().split(os.linesep)]
 
 
-def part1(input: Input) -> int:
+def part1(barcodes: Barcodes) -> int:
     """
     Figure out the fewest number of instructions required to reprint each barcode in the
     list. What is the total number of required instructions?
@@ -60,14 +61,15 @@ def part1(input: Input) -> int:
     within the given template
     """
     global DEBUG
-    answer = 0
-    return answer
+    print(barcodes)
+    total_instructions = 0
+    return total_instructions
 
 
-def part2(input: Input) -> int:
+def part2(barcodes: Barcodes) -> int:
     global DEBUG
-    answer = 0
-    return answer
+    total_instructions = 0
+    return total_instructions
 
 
 def main():
