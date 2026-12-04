@@ -35,6 +35,29 @@ def part1(input: Input) -> int:
     """
     Figure out the fewest number of instructions required to reprint each barcode in the
     list. What is the total number of required instructions?
+
+    <hr>
+
+    So basically we're trying to find potential repeating substrings within a barcode
+
+    eg1: rgbrgbrgbr
+    rgb -> [rgb][rgb][rgb]r
+    gbr -> r[gbr][gbr][gbr]
+
+    eg2: ?rv
+    vr -> [vr]v
+    rv -> ?[rv] (doesnt matter what ? is here)
+
+    eg3: o??v???y
+    ovyvo -> [ovyvo]??y
+    vyyyy -> o??[vyyyy]
+
+    eg4: ??bg?v??
+    bvbg -> [bvbg][bvbg]
+    ovbg -> [ovbg][ovbg]
+
+    The pattern is that you want to find the shortest possible substring that repeats
+    within the given template
     """
     global DEBUG
     answer = 0
