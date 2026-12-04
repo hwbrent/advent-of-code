@@ -32,6 +32,10 @@ def parse_raw_input(input: str) -> Input:
 
 
 def part1(input: Input) -> int:
+    """
+    Figure out the fewest number of instructions required to reprint each barcode in the
+    list. What is the total number of required instructions?
+    """
     global DEBUG
     answer = 0
     return answer
