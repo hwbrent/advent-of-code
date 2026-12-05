@@ -182,7 +182,7 @@ def part2(input: Input) -> int:
     <hr>
 
     No longer a hard cap on the number of button presses. The restriction is that the
-    display_valueing number just has to be 4 digits or less
+    resulting number just has to be 4 digits or less
     """
     global DEBUG
     answer = 0
