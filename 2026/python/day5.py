@@ -121,10 +121,14 @@ def part1(input: Input) -> int:
 
     combo_results = []
 
+    # for each number of possible button presses (up to the max of 3 as stated in the
+    # problem)
     for num_presses in range(1, 4):
+        # get every possible combination of button presses of this length
         # (originally use it.permutations, but that doesn't use repeats, so combos like
         # [9][/2][/2] were missed)
         combos = it.product(input, repeat=num_presses)
+
         for combo in combos:
             # whether this combo has a button press which does nothing.
             # e.g. [*9] would be 0*9 which is just 0.
