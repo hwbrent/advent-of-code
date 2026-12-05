@@ -150,7 +150,8 @@ def part1(input: Input) -> int:
 
     perm_results.sort(key=lambda entry: entry[1])
     for perm, result in perm_results:
-        dprint(result, ":", perm)
+        perm = "".join([f"[{button}]" for button in perm])
+        dprint(f"{result}: {perm}")
 
     return answer
 
