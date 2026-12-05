@@ -176,6 +176,14 @@ def part1(input: Input) -> int:
 
 
 def part2(input: Input) -> int:
+    """
+    What is the sum of every number reachable in any number of button presses?
+
+    <hr>
+
+    No longer a hard cap on the number of button presses. The restriction is that the
+    resulting number just has to be 4 digits or less
+    """
     global DEBUG
     answer = 0
     return answer
