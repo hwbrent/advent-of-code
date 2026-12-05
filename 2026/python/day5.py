@@ -51,7 +51,9 @@ def get_button_action(raw_string: str):
         func = lambda num: int(str(oct(num)).replace("0o", ""))
     elif raw_string == "bksp":
         # removes the rightmost digit of the value
-        func = lambda num: int(str(num)[:-1])
+        func = lambda num: int(
+            str(num)[:-1] or 0
+        )  # if all digits removed, fall back on 0
     elif "->" in raw_string:
         # replaces all instances of A in the value with B
         str_nums = raw_string.replace("->", " ")
