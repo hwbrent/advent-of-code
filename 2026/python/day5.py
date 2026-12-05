@@ -1,5 +1,6 @@
 import os
 import sys
+import itertools as it
 from typing import Any
 from pprint import PrettyPrinter
 
@@ -109,6 +110,16 @@ def part1(input: Input) -> int:
     """
     global DEBUG
     answer = 0
+
+    button_presses = []
+
+    for num_presses in range(1, 4):
+        perms = it.permutations(input, num_presses)
+        for perm in perms:
+            button_presses.append(perm)
+
+    print(*button_presses, sep=os.linesep)
+
     return answer
 
 
