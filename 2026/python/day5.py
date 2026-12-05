@@ -119,6 +119,8 @@ def part1(input: Input) -> int:
     button_presses = []
 
     for num_presses in range(1, 4):
+        # (originally use it.permutations, but that doesn't use repeats, so combos like
+        # [9][/2][/2] were missed)
         perms = it.product(input, repeat=num_presses)
         for perm in perms:
             button_presses.append(perm)
