@@ -116,48 +116,41 @@ def part1(input: Input) -> int:
 
     results_found = set()
 
-    button_presses = []
+    combo_results = []
 
     for num_presses in range(1, 4):
         # (originally use it.permutations, but that doesn't use repeats, so combos like
         # [9][/2][/2] were missed)
         combos = it.product(input, repeat=num_presses)
         for combo in combos:
-            button_presses.append(combo)
+            result = 0  # initial number with no presses
 
-    # dprint(*button_presses, sep=os.linesep)
+            had_useless_step = False
 
-    combo_results = []
+            for button in combo:
+                result_before = result
 
-    for combo in button_presses:
-        result = 0  # initial number with no presses
+                action = get_button_action(button)
+                result = action(result)
 
-        had_useless_step = False
+                if result == result_before:
+                    had_useless_step = True
 
-        for button in combo:
-            result_before = result
+            if had_useless_step:
+                continue
 
-            action = get_button_action(button)
-            result = action(result)
+            # avoid counting a result that is achievable by multiple combos more than once.
+            # e.g. 99 can (apparently) be achieved by:
+            # [9][9]
+            # [9][oct][*9]
+            # [9][oct][1->9]
+            if result != 0 and result not in results_found:
+                results_found.add(result)
 
-            if result == result_before:
-                had_useless_step = True
+                # dprint(combo, "\t", result)
+                combo_results.append([combo, result])
 
-        if had_useless_step:
-            continue
-
-        # avoid counting a result that is achievable by multiple combos more than once.
-        # e.g. 99 can (apparently) be achieved by:
-        # [9][9]
-        # [9][oct][*9]
-        # [9][oct][1->9]
-        if result != 0 and result not in results_found:
-            results_found.add(result)
-
-            # dprint(combo, "\t", result)
-            combo_results.append([combo, result])
-
-            answer += result
+                answer += result
 
     combo_results.sort(key=lambda entry: entry[1])
     for combo, result in combo_results:
