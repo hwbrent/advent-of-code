@@ -32,6 +32,45 @@ def parse_raw_input(input: str) -> Input:
     return input.strip().replace("[", "").replace("]", "").split()
 
 
+def get_button_action(raw_string: str) -> function:
+    """
+    Takes in the string representation of a button, and returns a function which enacts
+    the button's functionality
+
+    Example:
+    ```
+    number = 10
+    action = get_button_action('bksp')
+    print(action(number))  # 1
+    ```
+    """
+    func: function = None
+    if raw_string == "oct":
+        # replaces the value with the digits of its octal representation
+        func = lambda num: int(str(oct(num)).replace("0o"))
+    elif raw_string == "bksp":
+        # removes the rightmost digit of the value
+        func = lambda num: int(str(num)[:-1])
+    elif "->" in raw_string:
+        # replaces all instances of A in the value with B
+        str_nums = raw_string.replace("->", "")
+        str_num1, str_num2 = str_nums.split()
+        func = lambda num: int(str(num).replace(str_num1, str_num2))
+    elif "/" in raw_string:
+        # divides the value by A, rounded down
+        factor = int(raw_string.replace("/", ""))
+        func = lambda num: num // factor
+    elif "*" in raw_string:
+        # multiplies the value by A
+        factor = int(raw_string.replace("*", ""))
+        func = lambda num: num * factor
+    else:
+        # appends A to the value
+        A = int(raw_string)
+        func = lambda num: int(str(num) + str(A))
+    return func
+
+
 def part1(input: Input) -> int:
     """
     Considering just the buttons on the Elves' fancy microwave, what is the sum of every number reachable in at most three button presses?
