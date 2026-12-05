@@ -121,20 +121,20 @@ def part1(input: Input) -> int:
     for num_presses in range(1, 4):
         # (originally use it.permutations, but that doesn't use repeats, so combos like
         # [9][/2][/2] were missed)
-        perms = it.product(input, repeat=num_presses)
-        for perm in perms:
-            button_presses.append(perm)
+        combos = it.product(input, repeat=num_presses)
+        for combo in combos:
+            button_presses.append(combo)
 
     # dprint(*button_presses, sep=os.linesep)
 
-    perm_results = []
+    combo_results = []
 
-    for perm in button_presses:
+    for combo in button_presses:
         result = 0  # initial number with no presses
 
         had_useless_step = False
 
-        for button in perm:
+        for button in combo:
             result_before = result
 
             action = get_button_action(button)
@@ -154,15 +154,15 @@ def part1(input: Input) -> int:
         if result != 0 and result not in results_found:
             results_found.add(result)
 
-            # dprint(perm, "\t", result)
-            perm_results.append([perm, result])
+            # dprint(combo, "\t", result)
+            combo_results.append([combo, result])
 
             answer += result
 
-    perm_results.sort(key=lambda entry: entry[1])
-    for perm, result in perm_results:
-        perm = "".join([f"[{button}]" for button in perm])
-        dprint(f"{result}: {perm}")
+    combo_results.sort(key=lambda entry: entry[1])
+    for combo, result in combo_results:
+        combo = "".join([f"[{button}]" for button in combo])
+        dprint(f"{result}: {combo}")
 
     return answer
 
