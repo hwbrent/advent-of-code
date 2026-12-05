@@ -32,7 +32,7 @@ def parse_raw_input(input: str) -> Input:
     return input.strip().replace("[", "").replace("]", "").split()
 
 
-def get_button_action(raw_string: str) -> function:
+def get_button_action(raw_string: str):
     """
     Takes in the string representation of a button, and returns a function which enacts
     the button's functionality
@@ -44,7 +44,7 @@ def get_button_action(raw_string: str) -> function:
     print(action(number))  # 1
     ```
     """
-    func: function = None
+    func = None
     if raw_string == "oct":
         # replaces the value with the digits of its octal representation
         func = lambda num: int(str(oct(num)).replace("0o"))
