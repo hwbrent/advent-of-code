@@ -125,6 +125,8 @@ def part1(input: Input) -> int:
         for combo in combos:
             result = 0  # initial number with no presses
 
+            # whether this combo has a button press which does nothing.
+            # e.g. [*9] would be 0*9 which is just 0.
             had_useless_step = False
 
             for button in combo:
@@ -133,9 +135,10 @@ def part1(input: Input) -> int:
                 action = get_button_action(button)
                 result = action(result)
 
-                if result == result_before:
-                    had_useless_step = True
+                had_useless_step = result == result_before
 
+            # ignore combo that has a button press which does nothing.
+            # the examples don't list such combos, so we leave them out here too
             if had_useless_step:
                 continue
 
