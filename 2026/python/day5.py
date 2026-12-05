@@ -28,7 +28,8 @@ def dprint(*args, **kwargs):
 
 
 def parse_raw_input(input: str) -> Input:
-    return input
+    # input = "[9] [*9] [/2] [1->9] [oct] [bksp]"
+    return input.strip().replace("[", "").replace("]", "").split()
 
 
 def part1(input: Input) -> int:
