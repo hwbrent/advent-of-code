@@ -54,7 +54,7 @@ def get_button_action(raw_string: str):
         func = lambda num: int(str(num)[:-1])
     elif "->" in raw_string:
         # replaces all instances of A in the value with B
-        str_nums = raw_string.replace("->", "")
+        str_nums = raw_string.replace("->", " ")
         str_num1, str_num2 = str_nums.split()
         func = lambda num: int(str(num).replace(str_num1, str_num2))
     elif "/" in raw_string:
