@@ -111,6 +111,7 @@ def part1(input: Input) -> int:
     1:   [9][oct][bksp]
     """
     global DEBUG
+    DEBUG = True
     answer = 0
 
     button_presses = []
@@ -120,7 +121,7 @@ def part1(input: Input) -> int:
         for perm in perms:
             button_presses.append(perm)
 
-    print(*button_presses, sep=os.linesep)
+    dprint(*button_presses, sep=os.linesep)
 
     for perm in button_presses:
         result = 0  # initial number with no presses
