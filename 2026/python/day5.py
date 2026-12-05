@@ -126,12 +126,12 @@ def part1(input: Input) -> int:
         # [9][/2][/2] were missed)
         combos = it.product(input, repeat=num_presses)
         for combo in combos:
-            result = 0  # initial number with no presses
-
             # whether this combo has a button press which does nothing.
             # e.g. [*9] would be 0*9 which is just 0.
             had_useless_step = False
 
+            # press each button in the combo, and get the resulting number on the microwave
+            result = 0  # initial number with no presses
             for button in combo:
                 result_before = result
 
