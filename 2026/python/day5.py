@@ -122,6 +122,13 @@ def part1(input: Input) -> int:
 
     print(*button_presses, sep=os.linesep)
 
+    for perm in button_presses:
+        result = 0  # initial number with no presses
+        for button in perm:
+            action = get_button_action(button)
+            result = action(result)
+        answer += result
+
     return answer
 
 
