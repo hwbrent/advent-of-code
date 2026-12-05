@@ -117,7 +117,7 @@ def part1(input: Input) -> int:
     DEBUG = False
     answer = 0
 
-    display_values_found = set()
+    reachable_display_values = set()
 
     combo_display_values = []
 
@@ -154,8 +154,8 @@ def part1(input: Input) -> int:
             # [9][9]
             # [9][oct][*9]
             # [9][oct][1->9]
-            if display_value != 0 and display_value not in display_values_found:
-                display_values_found.add(display_value)
+            if display_value != 0 and display_value not in reachable_display_values:
+                reachable_display_values.add(display_value)
 
                 # dprint(combo, "\t", display_value)
                 combo_display_values.append([combo, display_value])
@@ -186,6 +186,7 @@ def part2(input: Input) -> int:
     """
     global DEBUG
     answer = 0
+
     return answer
 
 
