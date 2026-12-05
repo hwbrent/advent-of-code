@@ -114,6 +114,8 @@ def part1(input: Input) -> int:
     DEBUG = True
     answer = 0
 
+    results_found = set()
+
     button_presses = []
 
     for num_presses in range(1, 4):
@@ -142,11 +144,18 @@ def part1(input: Input) -> int:
         if had_useless_step:
             continue
 
-        if result != 0:
+        # avoid counting a result that is achievable by multiple combos more than once.
+        # e.g. 99 can (apparently) be achieved by:
+        # [9][9]
+        # [9][oct][*9]
+        # [9][oct][1->9]
+        if result != 0 and result not in results_found:
+            results_found.add(result)
+
             # dprint(perm, "\t", result)
             perm_results.append([perm, result])
 
-        answer += result
+            answer += result
 
     perm_results.sort(key=lambda entry: entry[1])
     for perm, result in perm_results:
