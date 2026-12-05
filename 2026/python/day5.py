@@ -48,7 +48,7 @@ def get_button_action(raw_string: str):
     func = None
     if raw_string == "oct":
         # replaces the value with the digits of its octal representation
-        func = lambda num: int(str(oct(num)).replace("0o"))
+        func = lambda num: int(str(oct(num)).replace("0o", ""))
     elif raw_string == "bksp":
         # removes the rightmost digit of the value
         func = lambda num: int(str(num)[:-1])
