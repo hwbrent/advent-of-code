@@ -155,8 +155,7 @@ def part1(input: Input) -> int:
 
                 answer += result
 
-    combo_results.sort(key=lambda entry: entry[1])
-    for combo, result in combo_results:
+    for combo, result in sorted(combo_results, key=lambda entry: entry[1]):
         combo = "".join([f"[{button}]" for button in combo])
         dprint(f"{result}: {combo}")
 
