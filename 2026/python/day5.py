@@ -123,6 +123,8 @@ def part1(input: Input) -> int:
 
     # dprint(*button_presses, sep=os.linesep)
 
+    perm_results = []
+
     for perm in button_presses:
         result = 0  # initial number with no presses
 
@@ -141,9 +143,14 @@ def part1(input: Input) -> int:
             continue
 
         if result != 0:
-            dprint(perm, "\t", result)
+            # dprint(perm, "\t", result)
+            perm_results.append([perm, result])
 
         answer += result
+
+    perm_results.sort(key=lambda entry: entry[1])
+    for perm, result in perm_results:
+        dprint(result, ":", perm)
 
     return answer
 
