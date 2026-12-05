@@ -117,9 +117,9 @@ def part1(input: Input) -> int:
     DEBUG = False
     answer = 0
 
-    results_found = set()
+    display_values_found = set()
 
-    combo_results = []
+    combo_display_values = []
 
     # for each number of possible button presses (up to the max of 3 as stated in the
     # problem)
@@ -135,39 +135,39 @@ def part1(input: Input) -> int:
             had_useless_step = False
 
             # press each button in the combo, and get the resulting number on the microwave
-            result = 0  # initial number with no presses
+            display_value = 0  # initial number with no presses
             for button in combo:
-                result_before = result
+                display_value_before = display_value
 
                 action = get_button_action(button)
-                result = action(result)
+                display_value = action(display_value)
 
-                had_useless_step = result == result_before
+                had_useless_step = display_value == display_value_before
 
             # ignore combo that has a button press which does nothing.
             # the examples don't list such combos, so we leave them out here too
             if had_useless_step:
                 continue
 
-            # avoid counting a result that is achievable by multiple combos more than once.
+            # avoid counting a display value that is achievable by multiple combos more than once.
             # e.g. 99 can (apparently) be achieved by:
             # [9][9]
             # [9][oct][*9]
             # [9][oct][1->9]
-            if result != 0 and result not in results_found:
-                results_found.add(result)
+            if display_value != 0 and display_value not in display_values_found:
+                display_values_found.add(display_value)
 
-                # dprint(combo, "\t", result)
-                combo_results.append([combo, result])
+                # dprint(combo, "\t", display_value)
+                combo_display_values.append([combo, display_value])
 
-                answer += result
+                answer += display_value
 
-    # print each result as shown in AoC: for the example, it's like this:
+    # print each display value as shown in AoC: for the example, it's like this:
     # 1: [9][oct][bksp]
     # 2: [9][/2][/2]
     # 4: [9][/2]
-    for combo, result in sorted(combo_results, key=lambda entry: entry[1]):
-        dprint(f"{result}: ", end="")
+    for combo, display_value in sorted(combo_display_values, key=lambda x: x[1]):
+        dprint(f"{display_value}: ", end="")
         for button in combo:
             dprint(button, end="")
         dprint()
@@ -182,7 +182,7 @@ def part2(input: Input) -> int:
     <hr>
 
     No longer a hard cap on the number of button presses. The restriction is that the
-    resulting number just has to be 4 digits or less
+    display_valueing number just has to be 4 digits or less
     """
     global DEBUG
     answer = 0
