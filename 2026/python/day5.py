@@ -185,7 +185,48 @@ def part2(input: Input) -> int:
     resulting number just has to be 4 digits or less
     """
     global DEBUG
-    answer = 0
+    DEBUG = True
+
+    reachable_display_values = set()
+
+    def recurse(current_combo=[], answer=0):
+        for button in input:
+            # see what the result would be with this new button in the combo
+            new_combo = [*current_combo, button]
+
+            # whether this combo has a button press which does nothing.
+            # e.g. [*9] would be 0*9 which is just 0.
+            had_useless_step = False
+
+            # press each button in the combo, and get the resulting number on the microwave
+            display_value = 0  # initial number with no presses
+            for button in new_combo:
+                display_value_before = display_value
+
+                action = get_button_action(button)
+                display_value = action(display_value)
+
+                had_useless_step = display_value == display_value_before
+
+            is_too_long = len(str(display_value)) > 4
+            already_found = display_value in reachable_display_values
+            if had_useless_step or is_too_long or already_found:
+                continue
+
+            answer += display_value
+            reachable_display_values.add(display_value)
+
+            every_display_number_reached = len(reachable_display_values) == 10_000
+            if every_display_number_reached:
+                return
+
+            recurse(new_combo, answer)
+
+    answer = None
+    try:
+        answer = recurse()
+    except:
+        dprint(len(reachable_display_values))
 
     return answer
 
