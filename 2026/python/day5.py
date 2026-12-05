@@ -29,7 +29,7 @@ def dprint(*args, **kwargs):
 
 
 def parse_raw_input(input: str) -> Input:
-    input = "[9] [*9] [/2] [1->9] [oct] [bksp]"
+    # input = "[9] [*9] [/2] [1->9] [oct] [bksp]"
     return input.strip().split()
 
 
@@ -114,7 +114,7 @@ def part1(input: Input) -> int:
     1:   [9][oct][bksp]
     """
     global DEBUG
-    DEBUG = True
+    DEBUG = False
     answer = 0
 
     results_found = set()
@@ -182,7 +182,7 @@ def part2(input: Input) -> int:
 
 
 def main():
-    utils.handle(part1)
+    utils.handle(part1)  # 19872 (0.007343292236328125 seconds)
     utils.handle(part2)
 
 
