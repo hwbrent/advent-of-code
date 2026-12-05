@@ -158,6 +158,10 @@ def part1(input: Input) -> int:
 
                 answer += result
 
+    # print each result as shown in AoC: for the example, it's like this:
+    # 1: [9][oct][bksp]
+    # 2: [9][/2][/2]
+    # 4: [9][/2]
     for combo, result in sorted(combo_results, key=lambda entry: entry[1]):
         dprint(f"{result}: ", end="")
         for button in combo:
