@@ -30,7 +30,7 @@ def dprint(*args, **kwargs):
 
 def parse_raw_input(input: str) -> Input:
     input = "[9] [*9] [/2] [1->9] [oct] [bksp]"
-    return input.strip().replace("[", "").replace("]", "").split()
+    return input.strip().split()
 
 
 def get_button_action(raw_string: str):
@@ -46,6 +46,9 @@ def get_button_action(raw_string: str):
     ```
     """
     func = None
+
+    raw_string = raw_string.replace("[", "").replace("]", "")
+
     if raw_string == "oct":
         # replaces the value with the digits of its octal representation
         func = lambda num: int(str(oct(num)).replace("0o", ""))
@@ -156,8 +159,10 @@ def part1(input: Input) -> int:
                 answer += result
 
     for combo, result in sorted(combo_results, key=lambda entry: entry[1]):
-        combo = "".join([f"[{button}]" for button in combo])
-        dprint(f"{result}: {combo}")
+        dprint(f"{result}: ", end="")
+        for button in combo:
+            dprint(button, end="")
+        dprint()
 
     return answer
 
