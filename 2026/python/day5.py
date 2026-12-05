@@ -121,13 +121,28 @@ def part1(input: Input) -> int:
         for perm in perms:
             button_presses.append(perm)
 
-    dprint(*button_presses, sep=os.linesep)
+    # dprint(*button_presses, sep=os.linesep)
 
     for perm in button_presses:
         result = 0  # initial number with no presses
+
+        had_useless_step = False
+
         for button in perm:
+            result_before = result
+
             action = get_button_action(button)
             result = action(result)
+
+            if result == result_before:
+                had_useless_step = True
+
+        if had_useless_step:
+            continue
+
+        if result != 0:
+            dprint(perm, "\t", result)
+
         answer += result
 
     return answer
