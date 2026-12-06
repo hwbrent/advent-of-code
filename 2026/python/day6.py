@@ -109,9 +109,12 @@ def part1(input: Input) -> int:
             current_light = next_on_side
 
         # Figure out which light is at the centre of this side
-        side_centre_light = traversed[len(traversed) // 2]
+        len_side = len(traversed)
+        side_centre_light = traversed[len_side // 2]
 
-        dprint(f"side {i+1} lights: {traversed}, centre: {side_centre_light}")
+        dprint(
+            f"side {i+1} lights: {traversed}, centre: {side_centre_light}, length: {len_side}"
+        )
 
     dprint()
 
