@@ -63,9 +63,20 @@ def parse_raw_input(input: str) -> Input:
 
 def part1(input: Input) -> int:
     global DEBUG
+    DEBUG = True
     answer = 0
 
-    pp.pprint(input)
+    # corners have 2 connections
+    # non-corner sides have 3 connections
+    # anything inside the grid has 4 connections
+
+    corners = [key for key, value in input.items() if len(value) == 2]
+    sides = [key for key, value in input.items() if len(value) == 3]
+    inner = [key for key, value in input.items() if len(value) == 4]
+
+    dprint("corners :", corners)
+    dprint("sides   :", sides)
+    dprint("inner   :", inner)
 
     return answer
 
