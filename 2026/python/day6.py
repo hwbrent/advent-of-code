@@ -28,12 +28,35 @@ def dprint(*args, **kwargs):
 
 
 def parse_raw_input(input: str) -> Input:
-    return input
+    id_edges = {}
+    for line in input.strip().split(os.linesep):
+        # e.g. 945-900,1012
+
+        # e.g. ['945', '900,1012']
+        id, rest = line.split("-")
+
+        # e.g. ['900', '1012']
+        rest = rest.split(",")
+
+        if id not in id_edges:
+            id_edges[id] = set()
+
+        for other_id in rest:
+            id_edges[id].add(other_id)
+
+            if other_id not in id_edges:
+                id_edges[other_id] = set()
+            id_edges[other_id].add(id)
+
+    return id_edges
 
 
 def part1(input: Input) -> int:
     global DEBUG
     answer = 0
+
+    pp.pprint(input)
+
     return answer
 
 
