@@ -28,15 +28,15 @@ def dprint(*args, **kwargs):
 
 
 def parse_raw_input(input: str) -> Input:
-    input = """
-7-8
-6-9,8
-1-4,6
-5-7,6,2
-9-2,4
-3-1
-8-3
-"""
+    #     input = """
+    # 7-8
+    # 6-9,8
+    # 1-4,6
+    # 5-7,6,2
+    # 9-2,4
+    # 3-1
+    # 8-3
+    # """
 
     id_edges = {}
     for line in input.strip().split(os.linesep):
@@ -127,35 +127,25 @@ def part1(input: Input) -> int:
         len_side = len(traversed)
         side_centre_light = traversed[len_side // 2]
 
-        # dprint(
-        #     f"side {i+1} lights: {traversed}, centre: {side_centre_light}, length: {len_side}"
-        # )
+        dprint(
+            f"side {i+1} lights: {traversed}, centre: {side_centre_light}, length: {len_side}"
+        )
 
         dim_data["lights"] = traversed
         dim_data["length"] = len_side
 
         dims.append(dim_data)
 
-    # Now that we have both dimensions' lengths, to find the centre light, we can do this:
-    # - choose one of the sides arbitrarily
-    # - for _ in range(len of other dimension divided by 2):
-    #   - remove all lights on that side
-
-    pp.pprint(dims)
-    dprint()
-
     this_dim, other_dim = dims
-    this_side_lights = this_dim["lights"]
+    next_centre = this_dim["lights"][dim_data["length"] // 2]
+    dprint(next_centre)
     for _ in range((other_dim["length"] // 2) + 1):
-        # remove all the lights on this side
+        # remove all the lights on this sid
 
-        # recalculate the corners and this_side_lights
+        next_centre = next(light for light in inner if next_centre in input[light])
+        dprint(next_centre)
 
-        pass
-
-    # grab the middle value of this_side_lights; this is the centre of the entire grid
-
-    return answer
+    return next_centre
 
 
 def part2(input: Input) -> int:
