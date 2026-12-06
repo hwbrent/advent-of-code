@@ -137,15 +137,21 @@ def part1(input: Input) -> int:
         dims.append(dim_data)
 
     this_dim, other_dim = dims
-    next_centre = this_dim["lights"][dim_data["length"] // 2]
-    dprint(next_centre)
+    next_centres = [this_dim["lights"][dim_data["length"] // 2]]
+    dprint(next_centres[-1])
     for _ in range((other_dim["length"] // 2) + 1):
         # remove all the lights on this sid
 
-        next_centre = next(light for light in inner if next_centre in input[light])
+        next_centre = next(
+            light
+            for light in inner
+            if next_centres[-1] in input[light] and light not in next_centres
+        )
         dprint(next_centre)
 
-    return next_centre
+        next_centres.append(next_centre)
+
+    return next_centres[-1]
 
 
 def part2(input: Input) -> int:
