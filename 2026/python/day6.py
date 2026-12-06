@@ -27,6 +27,49 @@ def dprint(*args, **kwargs):
         print(*args, **kwargs)
 
 
+def create_example() -> str:
+    # hyphens for human readability. removed below
+    lights = """
+a-b-c-d-e
+f-g-h-i-j
+k-l-m-n-o
+p-q-r-s-t
+u-v-w-x-y
+""".replace("-", "")
+
+    input_list = [[char for char in row] for row in lights.strip().split(os.linesep)]
+
+    input_str = ""
+
+    for i_row, row in enumerate(input_list):
+        # input_line = ""
+
+        for i_col, value in enumerate(row):
+            above = None
+            below = None
+            left = None
+            right = None
+
+            above = input_list[i_row - 1][i_col] if i_row >= 1 else ""
+            left = input_list[i_row][i_col - 1] if i_col >= 1 else ""
+
+            below = input_list[i_row + 1][i_col] if i_row < len(input_list) - 1 else ""
+            right = input_list[i_row][i_col + 1] if i_col < len(input_list) - 1 else ""
+            # print(above, below)
+
+            # print(f"  {above or ''}  ")
+            # print(f"{left or ''} {value} {right or ''}")
+            # print(f"  {below or ''} ")
+            # print()
+            others = [v for v in [above, below, left, right] if v]
+
+            input_line = f"{value}-{','.join(others)}{os.linesep}"
+            input_str += input_line
+
+    # print(input_str)
+    return input_str
+
+
 def parse_raw_input(input: str) -> Input:
     #     input = """
     # 7-8
@@ -37,6 +80,7 @@ def parse_raw_input(input: str) -> Input:
     # 3-1
     # 8-3
     # """
+    input = create_example()
 
     id_edges = {}
     for line in input.strip().split(os.linesep):
@@ -62,18 +106,6 @@ def parse_raw_input(input: str) -> Input:
 
 
 def part1(input: Input) -> int:
-    """
-    a-b-c-d-e
-    | | | | |
-    f-g-h-i-j
-    | | | | |
-    k-l-m-n-o
-    | | | | |
-    p-q-r-s-t
-    | | | | |
-    u-v-w-x-y
-    """
-
     global DEBUG
     DEBUG = True
     answer = 0
@@ -163,6 +195,7 @@ def part2(input: Input) -> int:
 def main():
     utils.handle(part1)
     utils.handle(part2)
+    # create_example()
 
 
 if __name__ == "__main__":
