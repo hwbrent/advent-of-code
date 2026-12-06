@@ -77,6 +77,39 @@ def part1(input: Input) -> int:
     dprint("corners :", corners)
     dprint("sides   :", sides)
     dprint("inner   :", inner)
+    dprint()
+
+    # Figure out two sides:
+    # - choose one corner
+    # - expand out from that one corner in both directions until you hit the other corners
+    # - measure how many lights are between the corners
+    # - use that to know the height/width of the grid
+    # - the middle light is at height/2, width/2
+
+    corner = corners[0]
+    dprint("corner:", corner)
+
+    for i, corner_direct_connection in enumerate(input[corner]):
+
+        # keep finding lights on this side of the grid until we can't find any more
+        traversed = []
+        current_light = corner_direct_connection
+        while True:
+            traversed.append(current_light)
+            next_on_side = next(
+                (
+                    light
+                    for light in sides
+                    if light not in traversed and light in input[current_light]
+                ),
+                None,
+            )
+            if not next_on_side:
+                break
+            current_light = next_on_side
+
+        dprint(f"side {i+1} lights: {traversed}")
+    dprint()
 
     return answer
 
